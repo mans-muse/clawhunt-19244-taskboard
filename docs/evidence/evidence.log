@@ -1,0 +1,45 @@
+date: 2026-12-28T12:01:51+00:00
+Python 3.12.3
+command: python verifier/verify.py .
+/tmp/venv19244/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS file README.md
+PASS file task.md
+PASS file LICENSE-NOTICE.md
+PASS file ACCEPTANCE_MATRIX.md
+PASS file workspace/seed_tasks.json
+PASS file workspace/api-contract.md
+PASS file solution/backend/main.py
+PASS file solution/backend/store.py
+PASS file solution/backend/requirements.txt
+PASS file solution/frontend/package.json
+PASS file solution/frontend/src/App.jsx
+PASS file solution/frontend/src/main.jsx
+PASS seed deterministic 12 tasks
+PASS route "/api/health"
+PASS route "/api/tasks"
+PASS route "/api/tasks/{task_id}"
+PASS fastapi app
+PASS frontend fetch(`/api/tasks
+PASS frontend method:'POST'
+PASS frontend method:'PATCH'
+PASS frontend method:'DELETE'
+PASS frontend 标题必填
+PASS frontend 暂无任务
+PASS frontend 上一页
+PASS frontend 下一页
+PASS frontend role="alert"
+PASS GET /api/health
+PASS list pagination total12 page5
+PASS filter status=done
+PASS search q
+PASS POST create 201
+PASS POST empty title 422
+PASS POST bad priority 422
+PASS POST bad status 422
+PASS PATCH status
+PASS GET missing 404
+PASS DELETE 204 then 404
+PASS page_size bound 422
+RESULT 38/38 PASS
+exit: 0
