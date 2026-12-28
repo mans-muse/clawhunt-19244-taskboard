@@ -21,8 +21,19 @@ for route in ['"/api/health"','"/api/tasks"','"/api/tasks/{task_id}"']:
     ck(f"route {route}", route in main)
 ck("fastapi app", "FastAPI" in main and "CORSMiddleware" in main)
 for marker in ["fetch(`/api/tasks","method:'POST'","method:'PATCH'","method:'DELETE'",
-               "标题必填","暂无任务","上一页","下一页","role=\"alert\""]:
+               "标题必填","暂无任务","上一页","下一页","role=\"alert\"",
+               "useState","useEffect","useCallback","<select","<input","创建",
+               "pageSize","setPage","catch","120","in_progress","todo","done"]:
     ck(f"frontend {marker}", marker in app)
+ck("frontend App.jsx substantive", len(app)>2000, f"bytes={len(app)}")
+pkg=read("solution/frontend/package.json")
+ck("frontend package react+vite", '"react"' in pkg and '"vite"' in pkg)
+idx=read("solution/frontend/index.html")
+ck("frontend index root+main", 'id="root"' in idx and "main.jsx" in idx)
+vite=read("solution/frontend/vite.config.js")
+ck("frontend vite proxy api", "proxy" in vite and "/api" in vite)
+css=read("solution/frontend/src/styles.css")
+ck("frontend styles responsive", "@media" in css and len(css)>300)
 # behaviour via HTTP if fastapi available, else store-level contract
 sys.path.insert(0,os.path.join(root,"solution/backend"))
 try:
@@ -47,17 +58,7 @@ try:
     ck("DELETE 204 then 404", c.delete(f"/api/tasks/{nid}").status_code==204 and c.get(f"/api/tasks/{nid}").status_code==404)
     ck("page_size bound 422", c.get("/api/tasks",params={"page_size":999}).status_code==422)
 except Exception as e:
-    print("fastapi unavailable, store-level checks:",e)
-    try:
-        from store import TaskStore,ValidationError
-    except Exception as e2:
-        ck("backend importable",False,str(e2)); passed=sum(1 for _,ok,_ in checks if ok)
-        print(f"RESULT {passed}/{len(checks)} FAIL"); sys.exit(1)
-    s=TaskStore()
-    ck("store list total12", s.list(page=1,page_size=5)["total"]==12)
-    ck("store filter done=3", s.list(status="done")["total"]==3)
-    try: s.create({"title":""}); ck("store validation",False)
-    except ValidationError: ck("store validation",True)
+    ck("backend HTTP via FastAPI TestClient (no fallback)", False, str(e))
 passed=sum(1 for _,ok,_ in checks if ok)
 print(f"RESULT {passed}/{len(checks)} {'PASS' if passed==len(checks) else 'FAIL'}")
 sys.exit(0 if passed==len(checks) else 1)
