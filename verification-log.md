@@ -35,3 +35,22 @@ mutant false&&createRoot / if(document) wrap: RESULT 65/66 FAIL exit1
 mutant comment+return null: 40/66 FAIL; main empty: 62/66 FAIL; App empty: 39/66 FAIL
 - 2026-12-28 GPT 7假阳硬化：verifier 66→68，`RESULT 68/68 PASS`。剥字符串查 createRoot/render/看板；恒假三元/if(true)/恒假包裹 FAIL；main.jsx 顶层白名单（直接挂载），mount 改名/间接调用/注释伪造/字符串伪造均 FAIL（64–67/68）；合法 const root 写法 68/68 PASS。
 - 2026-12-28 硬化轮：verifier 68→71，`RESULT 71/71 PASS`。CSS display:none/visibility:hidden 隐藏看板元素（.board/.tasks/form 等）FAIL；index.html script type 必须 module（无引号也检，text/plain/缺失 FAIL）；关键文本 14 项+元素 9 项完整性检查，删文本 FAIL；type=module 无引号合法写法 71/71 PASS。
+
+Hardening 2026-12-28: RESULT 82/82 PASS (see docs/evidence/evidence.log).
+
+## Hardening round 2026-12-28
+`verifier/verify.py .` => RESULT 92/92 PASS. Pagination/search-case/PATCH-title/DELETE-exact/
+filter-clear/toggle-original/opacity0/JSX-syntax/calendar-date mutations all FAIL; p.append PASS.
+
+Hardening: form submit/title-assignee/submit-disabled/page_size-boundaries/whitespace-title checks; `verifier/verify.py .` => RESULT 98/98 PASS.
+
+Hardening 2026-12-28: title-120 boundary, PATCH/DELETE 404, PATCH clear due/assignee,
+page4/beyond total, pagination metadata; `verifier/verify.py .` => RESULT 105/105 PASS.
+Mutants (title119 x2, patch/delete ghost, clear broken x2, page4 total0, metadata) all FAIL.
+[2026-12-28] hardening: root-id/inert/375-overflow/key-file checks; `verifier/verify.py .` => RESULT 116/116 PASS.
+
+## 2026-12-28 self-audit hardening (126/126)
+`python verifier/verify.py .` => RESULT 126/126 PASS. Boundary self-audit:
+assignee truncation, title coercion, extra fields, PATCH null, blank/padded/
+special-char search, malformed JSON bodies, pagination/id extremes fixed in
+delivery and locked by 10 new checks. Mutant (truncate+extra-ignore) 123/126 FAIL.
