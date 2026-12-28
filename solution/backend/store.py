@@ -1,6 +1,7 @@
 """Framework-independent task store: CRUD, filter, pagination, validation.
 Seed data is synthetic and deterministic (seed 20261228)."""
 import re, copy
+from datetime import date
 STATUSES={"todo","in_progress","done"}
 PRIORITIES={"low","medium","high"}
 SEED=[
@@ -23,8 +24,10 @@ class NotFoundError(KeyError): pass
 def validate(data, partial=False):
     out={}
     if not partial or "title" in data:
-        t=str(data.get("title","")).strip()
+        if not isinstance(data.get("title"),str): raise ValidationError("title must be a string")
+        t=data["title"].strip()
         if not (1<=len(t)<=120): raise ValidationError("title must be 1-120 chars")
+        if any(ord(ch)<32 or ord(ch)==127 for ch in t): raise ValidationError("title must not contain control characters")
         out["title"]=t
     if "status" in data or not partial:
         s=data.get("status","todo")
@@ -35,10 +38,18 @@ def validate(data, partial=False):
         if p not in PRIORITIES: raise ValidationError("invalid priority")
         out["priority"]=p
     if "assignee" in data or not partial:
-        out["assignee"]=str(data.get("assignee","")).strip()[:40]
+        if not isinstance(data.get("assignee",""),str): raise ValidationError("assignee must be a string")
+        a=data.get("assignee","").strip()
+        if len(a)>40: raise ValidationError("assignee must be <=40 chars")
+        if any(ord(ch)<32 or ord(ch)==127 for ch in a): raise ValidationError("assignee must not contain control characters")
+        out["assignee"]=a
     if "due" in data or not partial:
-        d=str(data.get("due","")).strip()
-        if d and not re.fullmatch(r"\d{4}-\d{2}-\d{2}",d): raise ValidationError("due must be YYYY-MM-DD")
+        if not isinstance(data.get("due",""),str): raise ValidationError("due must be a string")
+        d=data.get("due","").strip()
+        if d:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",d): raise ValidationError("due must be YYYY-MM-DD")
+            try: date(int(d[0:4]),int(d[5:7]),int(d[8:10]))
+            except ValueError: raise ValidationError("due must be a real calendar date")
         out["due"]=d
     return out
 
@@ -51,7 +62,8 @@ class TaskStore:
         if status and status not in STATUSES: raise ValidationError("invalid status filter")
         items=sorted(self._tasks.values(),key=lambda t:t["id"])
         if status: items=[t for t in items if t["status"]==status]
-        if q: items=[t for t in items if q.lower() in t["title"].lower()]
+        q=q.strip() if isinstance(q,str) else q
+        if q: items=[t for t in items if q.lower() in t["title"].lower()]  # literal substring, not regex
         total=len(items); start=(page-1)*page_size
         return {"items":copy.deepcopy(items[start:start+page_size]),"total":total,"page":page,"page_size":page_size}
     def get(self,tid):
