@@ -1,0 +1,101 @@
+{
+  "seed": 20261228,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "设计任务看板信息架构",
+      "status": "done",
+      "priority": "high",
+      "assignee": "lin",
+      "due": "2026-01-05"
+    },
+    {
+      "id": 2,
+      "title": "实现任务列表接口",
+      "status": "done",
+      "priority": "high",
+      "assignee": "zhou",
+      "due": "2026-01-06"
+    },
+    {
+      "id": 3,
+      "title": "实现新建任务表单校验",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee": "lin",
+      "due": "2026-01-07"
+    },
+    {
+      "id": 4,
+      "title": "分页与筛选联调",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "chen",
+      "due": "2026-01-08"
+    },
+    {
+      "id": 5,
+      "title": "错误态与空状态文案",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "chen",
+      "due": "2026-01-09"
+    },
+    {
+      "id": 6,
+      "title": "窄屏布局适配",
+      "status": "todo",
+      "priority": "low",
+      "assignee": "zhou",
+      "due": "2026-01-10"
+    },
+    {
+      "id": 7,
+      "title": "接口回归用例补齐",
+      "status": "todo",
+      "priority": "high",
+      "assignee": "lin",
+      "due": "2026-01-11"
+    },
+    {
+      "id": 8,
+      "title": "种子数据固定化",
+      "status": "done",
+      "priority": "low",
+      "assignee": "chen",
+      "due": "2026-01-12"
+    },
+    {
+      "id": 9,
+      "title": "优先级排序规则确认",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "zhou",
+      "due": "2026-01-13"
+    },
+    {
+      "id": 10,
+      "title": "删除确认交互",
+      "status": "in_progress",
+      "priority": "medium",
+      "assignee": "lin",
+      "due": "2026-01-14"
+    },
+    {
+      "id": 11,
+      "title": "搜索防抖处理",
+      "status": "todo",
+      "priority": "low",
+      "assignee": "chen",
+      "due": "2026-01-15"
+    },
+    {
+      "id": 12,
+      "title": "发布检查清单",
+      "status": "todo",
+      "priority": "high",
+      "assignee": "zhou",
+      "due": "2026-01-16"
+    }
+  ]
+}
