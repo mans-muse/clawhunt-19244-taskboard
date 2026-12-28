@@ -1,0 +1,16 @@
+date: 2026-12-28 (Asia/Shanghai)
+node: v24.22.1
+npm: 10.9.4
+command: cd solution/frontend && npm install --no-audit --no-fund
+result: install completed successfully
+command: npm run dev
+result: VITE v5.4.21 ready, Local http://localhost:5173/
+backend: uvicorn main:app --port 8000, GET /api/health -> {"ok":true}
+frontend HTTP check: GET / -> 200, /api proxy to backend OK
+screenshots (real browser, Playwright/Chromium):
+  01-desktop.png 1280x900 task list page 1/3, 12 seed tasks
+  02-mobile.png 375x812 narrow layout
+  03-filter-done.png status filter = done
+  04-empty-search.png search with no matches, empty state
+  05-validation.png empty-title form validation error
+verifier: python verifier/verify.py . -> RESULT 38/38 PASS (with FastAPI installed)
