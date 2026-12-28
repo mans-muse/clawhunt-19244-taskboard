@@ -101,3 +101,51 @@ mutant .tasks{visibility:hidden}: 70/71 FAIL; form{display:none}: 70/71 FAIL
 mutant script type=text/plain unquoted / no type: 70/71 FAIL (index script type=module quoted-or-not)
 mutant delete key text: 70/71 FAIL (key texts 13/14, elements 9/9)
 variant script type=module unquoted: 71/71 PASS
+
+[2026-12-28 hardening] verifier/verify.py => RESULT 82/82 PASS. New: LICENSE non-empty, filter wiring+all statuses/combined/invalid, PATCH exact id, PATCH-GET/list consistency, due validation, priority round-trip/display, seed API exact match. Mutants FAIL: filter_broken 79/82, filter_frontend 81/82, patch_id_plus1 81/82, high_shows_low 81/82, patch_stale 79/82, patch_not_persisted 79/82, due_no_validation 81/82, license_empty 81/82, seed_changed 81/82. Mount renamed mountPoint 82/82 PASS.
+
+[2026-12-28 hardening round] verifier/verify.py => RESULT 92/92 PASS (exit 0, x3 stable)
+Added: pagination page2/page3 disjoint + frontend page wiring (not fixed page:1) + pager bounds,
+search case-insensitive, PATCH title persists, DELETE exact id, filter params not cleared
+(set/append both ok), toggle flipped-not-original status, opacity:0 ban,
+JSX tag/delimiter balance, due calendar validity (2026-02-30 etc rejected, 2024-02-29 ok;
+store.py now validates real calendar dates).
+Mutation-verified FAIL: always-first-page (backend+frontend), case-sensitive search,
+PATCH ignore title (x2), toggle original status, delete wrong (frontend+backend),
+filter cleared (params+state), opacity0, JSX unclosed/mismatched, 2026-02-30 accepted.
+Equivalent PASS: p.append. (15/15)
+[2026-12-28 hardening round] create form onSubmit/POST/trim checks, title=t.title not assignee, submit button not disabled, page_size 1/50 ok 0/51 422, whitespace title POST/PATCH 422 padded trimmed (main.py field_validator + store). verifier/verify.py => RESULT 98/98 PASS. Mutants FAIL: onSubmit removed, POST removed, title=assignee, button disabled/disabled={true}, page_size ge=2, trim removed, whitespace bypass.
+[2026-12-28 hardening round] verifier/verify.py => RESULT 105/105 PASS (exit 0)
+Added: title exactly-120 ok / 121 rejected POST+PATCH, PATCH nonexistent 404,
+DELETE nonexistent 404, PATCH due="" clears, PATCH assignee="" clears,
+page4/beyond-range total preserved (not 0) + empty items beyond range,
+pagination metadata page/page_size/total exact echo (1/1,2/5,1/50,3/7,4/5).
+Mutation-verified FAIL: title max 119 (main.py and store.py separately) 104/105,
+PATCH ghost 104/105, DELETE ghost 104/105, due-clear broken 104/105,
+assignee-clear broken 104/105, page4 total=0 103/105, page_size metadata fixed 103/105.
+submit_text.md placeholder filled: repo clawhunt-19244-taskboard,
+commit 7fc555c0ca6620436eb66c8ed185bff510325d85, tag v1.0-delivery.
+[2026-12-28 hardening round] verifier/verify.py => RESULT 116/116 PASS (exit 0, x3 stable)
+Added: key-file existence+non-empty (index.html/styles.css/vite.config.js/submit_text.md/
+verification-log.md/docs/evidence/evidence.log/verifier/verify.py); HTML comments stripped,
+root id exact+unique and matching main.jsx getElementById('root'); inert banned
+(index/App/main); mobile overflow width/min-width/flex-basis >375px on board (media-aware,
+desktop min-width>375 rules legal); viewport meta; CSS parser with @media context +
+last-compound targeting (descendant .board .meta{display:none} and .error:empty legal);
+responsive accepts screen-and/em/width<=/container/fluid.
+Mutation FAIL: id renamed (+comment forgery) 114/116, inert root/App 115/116,
+500px min-width at 375 and plain 500px width 115/116, deleted styles/index/vite/
+submit/evidence, emptied styles. Legal PASS: media screen-and/em, desktop width,
+descendant hide, :empty hide, single-quote root id. (12 mut + 6 legal)
+[2026-12-28 self-audit hardening] verifier 116 -> 126 checks, RESULT 126/126 PASS
+command: python verifier/verify.py . (venv, FastAPI TestClient)
+Delivery fixes: assignee >40 rejected 422 (was silent truncation to 40);
+non-string title rejected (was coerced 123->"123", True->"True");
+unknown extra fields forbidden POST/PATCH; PATCH explicit null rejected;
+blank q treated as no filter, padded q trimmed, search literal substring;
+control-char title rejected.
+New checks: assignee 40/41/1000, non-string fields, extra field, malformed
+bodies (empty/bad JSON/array/non-JSON CT), PATCH null/empty, enum case/empty,
+literal special-char search (% .* [a] \), pagination extremes (huge/float/
+negative), task id abc/0/-1, control-char/datetime.
+Mutant spot-check (truncate assignee + extra=ignore): 123/126 FAIL.
